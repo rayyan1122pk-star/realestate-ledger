@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PropertyLedger — Project Cost & Installment Tracker
 
-## Getting Started
+AI-powered invoice automation and client installment tracking, built specifically for real estate developers and builders. Every expense is tagged to a specific project (development), and client payments are tracked separately, giving a real per-project profitability view, not just one company-wide total.
 
-First, run the development server:
+Built as a demo product for [Ascenta](https://ascenta-agency.vercel.app).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## What it does
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Project-tagged invoices**: upload vendor/contractor invoice PDFs, AI extracts vendor, amount, date, and a construction-specific category (Materials, Labor, Marketing, Legal & NOC, Equipment, Utilities), all scoped to the project it belongs to
+- **Client installment tracking**: log buyer payment plans (amount, due date, paid status) per project
+- **Per-project profitability**: total cost vs. paid installments, computed live, for every active development
+- **Multi-project overview**: see all projects side by side with cost, revenue, outstanding, and profit
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js (App Router) · TypeScript · Tailwind CSS · Supabase (Postgres) · custom dependency-free PDF text extraction (see `lib/pdfText.ts`) · optional OpenAI extraction
 
-## Learn More
+## Setup
 
-To learn more about Next.js, take a look at the following resources:
+1. `npm install`
+2. Create a Supabase project (or reuse an existing one), then run `supabase/schema.sql` in its SQL Editor
+3. Copy `.env.example` to `.env.local` and fill in `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY`
+4. `npm run dev`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Note on the demo's Row Level Security policy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`schema.sql` uses permissive public read/write policies so the live demo works without authentication. **For a real client deployment**, this should be replaced with an `org_id`/`user_id` column and policies scoped to `auth.uid()` so each client only sees their own projects.
